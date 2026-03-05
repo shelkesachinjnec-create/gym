@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun Health Club | Powered by Riya Sound</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="loader-gym"></div>
+            <div class="loader-sound"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-gym">SUN</span>
+                <span class="logo-sound">HEALTH</span>
+                <span class="logo-small">| powered by Riya Sound</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#gym" class="nav-link">Gym</a>
+                <a href="#riya-sound" class="nav-link">Riya Sound</a>
+                <a href="#inquiry" class="nav-link">Inquiry</a>
+                <a href="#payment" class="nav-link">Payment</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <video autoplay muted loop class="hero-video" id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-gym-training-with-dumbbells-32703-large.mp4" type="video/mp4">
+                <!-- Fallback image if video doesn't load -->
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-left" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="hero-title">
+                    <span class="title-gym">SUN HEALTH CLUB</span>
+                </h1>
+                <p class="hero-subtitle">Forge Your Limitless Self</p>
+                <a href="#gym" class="hero-btn gym-btn">
+                    <i class="fas fa-dumbbell"></i> Explore Gym
+                </a>
+            </div>
+            <div class="hero-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <h1 class="hero-title">
+                    <span class="title-sound">RIYA SOUND</span>
+                </h1>
+                <p class="hero-subtitle">Elevate Your Experience</p>
+                <a href="#riya-sound" class="hero-btn sound-btn">
+                    <i class="fas fa-music"></i> Book Riya Sound
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="mouse"></div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <!-- Sun Health Club Section -->
+    <section class="section gym-section" id="gym">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag gym-tag">SUN HEALTH CLUB</span>
+                <h2 class="section-title">Forge Your <span class="gym-gradient">Limitless</span> Self</h2>
+                <p class="section-description">State-of-the-art equipment, expert trainers, and a community that pushes you further. Experience fitness like never before.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-effect" data-aos="flip-left" data-aos-delay="100">
+                    <div class="feature-icon gym-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Premium Equipment</h3>
+                    <p>Latest machines, free weights, and functional training zones for every fitness level.</p>
+                </div>
+
+                <div class="feature-card glass-effect" data-aos="flip-left" data-aos-delay="200">
+                    <div class="feature-icon gym-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Expert Trainers</h3>
+                    <p>Certified professionals providing personalized guidance and nutrition advice.</p>
+                </div>
+
+                <div class="feature-card glass-effect" data-aos="flip-left" data-aos-delay="300">
+                    <div class="feature-icon gym-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>High-Energy Vibes</h3>
+                    <p>Energetic atmosphere with premium sound by Riya Sound to keep you motivated.</p>
+                </div>
+            </div>
+
+            <div class="gallery-slider" data-aos="zoom-in-up">
+                <div class="gallery-track" id="gymGallery">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gym Floor">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1540496905036-5937c10647cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Weight Training">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cardio Area">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Riya Sound Section -->
+    <section class="section sound-section" id="riya-sound">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag sound-tag">RIYA SOUND</span>
+                <h2 class="section-title">Elevate Your <span class="sound-gradient">Experience</span></h2>
+                <p class="section-description">Professional DJ services and premium sound systems for every occasion. Make your events unforgettable.</p>
+            </div>
+
+            <div class="sound-content">
+                <div class="sound-info" data-aos="fade-right">
+                    <div class="sound-card glass-effect">
+                        <div class="sound-icon">
+                            <i class="fas fa-headphones-alt"></i>
+                        </div>
+                        <h3>DJ Riya</h3>
+                        <p class="sound-tagline">Spinning the beats that move you</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-phone sound-text"></i>
+                                <span>+91 98765 43210</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope sound-text"></i>
+                                <span>riya.sound@email.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-instagram sound-text"></i>
+                                <span>@riya_sound_official</span>
+                            </div>
+                        </div>
+
+                        <div class="services-list">
+                            <h4>Services:</h4>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Club & Gym Mixes</li>
+                                <li><i class="fas fa-check-circle"></i> Weddings & Corporate Events</li>
+                                <li><i class="fas fa-check-circle"></i> Speaker Setup & Rental</li>
+                                <li><i class="fas fa-check-circle"></i> Private Parties</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sound-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DJ Setup" class="sound-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unified Inquiry Form Section -->
+    <section class="section inquiry-section" id="inquiry">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">BOOK NOW</span>
+                <h2 class="section-title">Ready to <span class="gradient-text">Train or Turn Up?</span></h2>
+                <p class="section-description">Fill out the form below and we'll get back to you instantly.</p>
+            </div>
+
+            <div class="inquiry-container glass-effect" data-aos="zoom-in">
+                <form id="inquiryForm" class="inquiry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber"><i class="fas fa-phone-alt"></i> Contact Number</label>
+                            <input type="tel" id="contactNumber" name="contactNumber" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest"><i class="fas fa-question-circle"></i> I'm interested in</label>
+                            <select id="interest" name="interest" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="gym">Sun Health Club Membership</option>
+                                <option value="riya">Riya Sound Booking</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDetails"><i class="fas fa-calendar-alt"></i> Event/Goal Details</label>
+                        <textarea id="eventDetails" name="eventDetails" rows="4" placeholder="Tell us about your fitness goals or event details..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredDate"><i class="fas fa-calendar-check"></i> Preferred Date</label>
+                        <input type="date" id="preferredDate" name="preferredDate">
+                    </div>
+
+                    <div class="form-submit">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span>Send Inquiry</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment & QR Section -->
+    <section class="section payment-section" id="payment">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">PAYMENT</span>
+                <h2 class="section-title">Quick & <span class="gradient-text">Secure</span> Payment</h2>
+                <p class="section-description">Scan the QR code to make instant payment via UPI</p>
+            </div>
+
+            <div class="payment-grid">
+                <!-- Gym Payment Card -->
+                <div class="payment-card glass-effect" data-aos="fade-right">
+                    <div class="payment-header gym-gradient-bg">
+                        <i class="fas fa-dumbbell payment-icon"></i>
+                        <h3>Sun Health Club</h3>
+                    </div>
+                    <div class="payment-body">
+                        <div class="qr-code" id="gymQR">
+                            <!-- QR will be generated here by JavaScript -->
+                            <div class="qr-placeholder gym-bg">
+                                <i class="fas fa-qrcode"></i>
+                                <span>GYM UPI QR</span>
+                            </div>
+                        </div>
+                        <div class="upi-details">
+                            <p><i class="fas fa-id-card"></i> UPI ID: <strong>sunhealth@okhdfcbank</strong></p>
+                            <p class="instruction"><i class="fas fa-info-circle"></i> Scan to pay for Memberships or PT Sessions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riya Sound Payment Card -->
+                <div class="payment-card glass-effect" data-aos="fade-left">
+                    <div class="payment-header sound-gradient-bg">
+                        <i class="fas fa-headphones payment-icon"></i>
+                        <h3>Riya Sound</h3>
+                    </div>
+                    <div class="payment-body">
+                        <div class="qr-code" id="riyaQR">
+                            <!-- QR will be generated here by JavaScript -->
+                            <div class="qr-placeholder sound-bg">
+                                <i class="fas fa-qrcode"></i>
+                                <span>RIYA SOUND UPI QR</span>
+                            </div>
+                        </div>
+                        <div class="upi-details">
+                            <p><i class="fas fa-id-card"></i> UPI ID: <strong>riyasound@okicici</strong></p>
+                            <p class="instruction"><i class="fas fa-info-circle"></i> Scan to pay advance for Bookings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-gym">SUN</span>
+                    <span class="logo-sound">HEALTH</span>
+                    <p class="footer-tagline">Powered by Riya Sound</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#gym">Gym</a>
+                    <a href="#riya-sound">Riya Sound</a>
+                    <a href="#inquiry">Inquiry</a>
+                    <a href="#payment">Payment</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sun Health Club & Riya Sound. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- EmailJS for sending emails -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

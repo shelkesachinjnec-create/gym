@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Sun Health Club & Riya Sound</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container" id="adminContainer">
+        <!-- Login Form -->
+        <div class="admin-login glass-effect" id="loginForm">
+            <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <div id="loginMessage" class="form-message"></div>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard (Hidden by default) -->
+        <div class="admin-dashboard" id="dashboard" style="display: none;">
+            <div class="admin-header glass-effect">
+                <h1><i class="fas fa-chart-line"></i> Inquiries Dashboard</h1>
+                <div>
+                    <span id="unreadCount" class="unread-badge"></span>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+            
+            <div class="inquiries-grid" id="inquiriesGrid">
+                <!-- Inquiries will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration (same as main page)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Admin credentials (change these)
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "sunhealth2024";
+
+        // Login form handler
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginMessage = document.getElementById('loginMessage');
+
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                // Successful login
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadInquiries();
+                
+                // Set session
+                sessionStorage.setItem('adminLoggedIn', 'true');
+            } else {
+                loginMessage.className = 'form-message error';
+                loginMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Invalid credentials';
+                loginMessage.style.display = 'block';
+            }
+        });
+
+        // Check if already logged in
+        if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadInquiries();
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.removeItem('adminLoggedIn');
+            location.reload();
+        });
+
+        // Load inquiries from Firestore
+        function loadInquiries() {
+            const inquiriesGrid = document.getElementById('inquiriesGrid');
+            const unreadCount = document.getElementById('unreadCount');
+
+            db.collection('inquiries')
+                .orderBy('timestamp', 'desc')
+                .onSnapshot((snapshot) => {
+                    let html = '';
+                    let unread = 0;
+
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        if (data.status === 'unread') unread++;
+                        
+                        html += `
+                            <div class="inquiry-card glass-effect ${data.status}" data-id="${doc.id}">
+                                <div class="inquiry-header">
+                                    <span class="inquiry-name">${data.fullName}</span>
+                                    <span class="inquiry-date">${new Date(data.timestamp).toLocaleString()}</span>
+                                </div>
+                                <div class="inquiry-detail">
+                                    <i class="fas fa-phone"></i> ${data.contactNumber}
+                                </div>
+                                <div class="inquiry-detail">
+                                    <i class="fas fa-envelope"></i> ${data.email}
+                                </div>
+                                <div class="inquiry-detail">
+                                    <i class="fas fa-tag"></i> Interest: ${data.interest}
+                                </div>
+                                <div class="inquiry-detail">
+                                    <i class="fas fa-calendar"></i> Preferred Date: ${data.preferredDate || 'Not specified'}
+                                </div>
+                                <div class="inquiry-detail">
+                                    <i class="fas fa-comment"></i> ${data.eventDetails || 'No details provided'}
+                                </div>
+                                <div class="inquiry-actions">
+                                    ${data.status === 'unread' ? 
+                                        `<button class="mark-read-btn" onclick="markAsRead('${doc.id}')">
+                                            <i class="fas fa-check"></i> Mark as Read
+                                        </button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    inquiriesGrid.innerHTML = html || '<p style="text-align: center; color: var(--text-dim);">No inquiries yet</p>';
+                    unreadCount.innerHTML = `<i class="fas fa-bell"></i> Unread: ${unread}`;
+                });
+        }
+
+        // Mark inquiry as read
+        window.markAsRead = async function(docId) {
+            try {
+                await db.collection('inquiries').doc(docId).update({
+                    status: 'read'
+                });
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+    </script>
+</body>
+</html>
